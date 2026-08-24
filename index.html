@@ -81,10 +81,25 @@
     // setting a variable called score with the value 0
     let score = 0;
     
-    // query selector access the HTML element from javascript
-    const scoreId = document.querySelector('#score');
+    // looks up an HTML element and fails loudly if it is missing,
+    // instead of returning null and causing confusing errors later
+    function getRequiredElement(selector) {
+        const element = document.querySelector(selector);
+        if (element === null) {
+            throw new Error('Required element "' + selector + '" was not found in the page');
+        }
+        return element;
+    }
     
-    const stars = document.querySelector("#stars");
+    // query selector access the HTML element from javascript
+    const scoreId = getRequiredElement('#score');
+    
+    const stars = getRequiredElement("#stars");
+    
+    // report star image loading failures instead of silently showing a broken image
+    stars.addEventListener("error", () => {
+        console.error('Failed to load star image: ' + stars.src);
+    });
     
     const addScore = () => {
         score = score + 1;
@@ -103,7 +118,7 @@
     
     
     function gameOver() {
-        const gameOverVar = document.querySelector("#gameOver");
+        const gameOverVar = getRequiredElement("#gameOver");
       gameOverVar.style.display = 'block';
       stars.style.display = 'none';
       console.log("game over");
