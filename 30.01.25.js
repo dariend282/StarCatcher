@@ -38,3 +38,14 @@ function gameOver() {
 }
 
 setTimeout(gameOver, 10000);
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    starArray,
+    countdown,
+    addScore,
+    moveStars,
+    gameOver,
+    getScore: () => score,
+  };
+}
